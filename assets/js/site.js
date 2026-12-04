@@ -17,7 +17,11 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function lower(s) { return String(s || '').toLocaleLowerCase('tr-TR'); }
+  // Arama için: küçük harf + Türkçe/aksanlı harfleri sadeleştir (CARICH → carich, şampuan → sampuan)
+  var FOLD = { 'ı': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+  function lower(s) {
+    return String(s || '').toLocaleLowerCase('tr-TR').replace(/\u0307/g, '').replace(/[ışçğöüâîû]/g, function (c) { return FOLD[c]; });
+  }
   function param(name) { return new URLSearchParams(location.search).get(name); }
 
   var MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
