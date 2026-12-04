@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ürünler — GreenLeaf TR</title>
+  <meta name="description" content="Greenleaf ürün kataloğu: cilt bakımı, saç bakımı, ağız bakımı, kişisel bakım, ev bakımı ve sağlıklı yaşam ürünleri. Güncel stok durumu.">
+  <meta name="theme-color" content="#12402a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="products">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Katalog</span>
+        <h1>Ürünler</h1>
+        <p>Ürünlerin içeriklerini, kullanım şekillerini ve güncel stok durumunu inceleyin. Bilgi almak için ürün sayfasından bize ulaşabilirsiniz.</p>
+        <p class="stock-updated" id="stock-updated"></p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="toolbar">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Ürün, marka veya içerik ara…" aria-label="Ürün ara" autocomplete="off">
+          </label>
+          <select id="brand" class="select" aria-label="Marka"></select>
+          <label class="toggle">
+            <input type="checkbox" id="only-stock">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>Sadece stoktakiler</span>
+          </label>
+        </div>
+        <div class="chips" id="cat-chips" role="group" aria-label="Kategoriler"></div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

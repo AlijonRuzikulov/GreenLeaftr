@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stok Yönetimi — GreenLeaf TR</title>
+  <meta name="theme-color" content="#12402a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-header { background: var(--green-950); color: #fff; }
+    .admin-header .header-inner { min-height: 64px; }
+    .admin-header .brand { color: #fff; }
+    .admin-header .brand-text small { color: rgba(255,255,255,.6); }
+    .admin-header .brand-mark { background: var(--green-800); }
+    .admin-header .spacer { flex: 1; }
+    .admin-header a.plain { color: rgba(255,255,255,.85); text-decoration: none; font-size: .9rem; }
+    .admin-header a.plain:hover { color: #fff; text-decoration: underline; }
+    .admin-main { padding: 32px 0 120px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .login { max-width: 560px; margin: 24px auto; }
+    .login h1 { font-size: 1.8rem; }
+    .field { display: grid; gap: 6px; margin: 18px 0 12px; }
+    .field label { font-weight: 600; font-size: .9rem; }
+    .input { font: inherit; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; }
+    .input:focus { outline: none; border-color: var(--green-500); box-shadow: 0 0 0 3px rgba(47,143,93,.15); }
+    .check { display: flex; align-items: center; gap: 8px; font-size: .92rem; margin-bottom: 18px; }
+    .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: .92rem; display: none; }
+    .msg.show { display: block; }
+    .msg.err { background: var(--out-bg); color: var(--out); }
+    .msg.ok { background: var(--mint); color: var(--green-800); }
+    .msg.info { background: var(--surface-2); color: var(--ink-2); }
+    .howto { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .howto summary { cursor: pointer; font-weight: 600; color: var(--green-800); }
+    .howto ol { padding-left: 20px; margin: 12px 0 0; color: var(--ink-2); font-size: .93rem; display: grid; gap: 6px; }
+
+    .admin-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .admin-top h1 { font-size: 2rem; margin: 0; }
+    .admin-top p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; min-width: 120px; }
+    .stat strong { display: block; font-size: 1.4rem; font-family: var(--display); }
+    .stat small { color: var(--muted); font-size: .8rem; }
+    .stat.in strong { color: var(--green-700); }
+    .stat.out strong { color: var(--out); }
+    .admin-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .admin-tools .search-field { flex: 1 1 260px; }
+    .rows { display: grid; gap: 8px; }
+    .row {
+      display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 10px;
+    }
+    .row.changed { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(168,123,35,.12); }
+    .row img, .row .img-fallback { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+    .row .img-fallback .brand-mark { width: 24px; height: 24px; }
+    .row .img-fallback span:last-child { display: none; }
+    .row-name { font-weight: 600; line-height: 1.3; }
+    .row-meta { font-size: .8rem; color: var(--muted); }
+    .row .toggle { gap: 10px; font-size: .88rem; min-width: 150px; justify-content: flex-end; }
+    .row .state-in { color: var(--green-700); }
+    .row .state-out { color: var(--out); }
+    .savebar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--green-950); color: #fff;
+      transform: translateY(110%); transition: transform .2s; box-shadow: 0 -10px 30px rgba(0,0,0,.15);
+    }
+    .savebar.show { transform: translateY(0); }
+    .savebar .container { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+    .savebar p { margin: 0; flex: 1; min-width: 200px; }
+    .savebar .btn-ghost { color: #fff; border-color: rgba(255,255,255,.3); }
+    .savebar .btn-ghost:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .toast-area { position: fixed; top: 80px; right: 16px; z-index: 70; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 32px)); }
+    .toast-area .msg { display: block; box-shadow: var(--shadow); }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 44px 1fr; }
+      .row img, .row .img-fallback { width: 44px; height: 44px; }
+      .row .toggle { grid-column: 1 / -1; justify-content: flex-start; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 13.5 14 6 27 5c0 13-8 21-21 21z" fill="currentColor"/><path d="M8.5 23.5 20 12" stroke="#18553a" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="brand-text"><strong>Stok Yönetimi</strong><small>Yönetici paneli</small></span>
+      </a>
+      <span class="spacer"></span>
+      <a class="plain" href="index.html" target="_blank" rel="noopener">Siteyi aç ↗</a>
+      <button class="btn btn-sm btn-ghost" id="logout" type="button" hidden style="color:#fff;border-color:rgba(255,255,255,.3)">Çıkış</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+
+      <!-- GİRİŞ -->
+      <section class="panel login" id="login-view" hidden>
+        <h1>Yönetici girişi</h1>
+        <p class="muted">Ürünlerin stok durumunu değiştirmek için GitHub erişim anahtarınızı (token) girin. Değişiklikler sitenin GitHub deposuna kaydedilir ve 1–2 dakika içinde sitede görünür.</p>
+        <form id="login-form" autocomplete="off">
+          <div class="field">
+            <label for="token">GitHub erişim anahtarı (token)</label>
+            <input class="input" id="token" type="password" placeholder="github_pat_…" required spellcheck="false">
+          </div>
+          <label class="check"><input type="checkbox" id="remember" checked> Bu cihazda beni hatırla</label>
+          <button class="btn btn-primary" type="submit" id="login-btn">Giriş yap</button>
+          <div class="msg" id="login-msg" role="alert"></div>
+        </form>
+        <details class="howto">
+          <summary>Token nasıl alınır?</summary>
+          <ol>
+            <li>GitHub hesabınızla giriş yapın ve <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">yeni "fine-grained" token oluşturma</a> sayfasını açın.</li>
+            <li><strong>Repository access</strong> bölümünde "Only select repositories" seçip <strong id="repo-name">GreenLeaftr</strong> deposunu seçin.</li>
+            <li><strong>Permissions → Repository permissions → Contents</strong> iznini <strong>Read and write</strong> yapın.</li>
+            <li>"Generate token" ile oluşturun, kopyalayıp yukarıdaki alana yapıştırın.</li>
+          </ol>
+          <p class="small muted" style="margin-top:12px">Token yalnızca bu tarayıcıda saklanır. Kimseyle paylaşmayın; ortak bilgisayarlarda "beni hatırla" seçeneğini kapatın.</p>
+        </details>
+      </section>
+
+      <!-- YÖNETİM -->
+      <section id="admin-view" hidden>
+        <div class="admin-top">
+          <div>
+            <h1>Stok durumu</h1>
+            <p id="last-update">Yükleniyor…</p>
+          </div>
+          <div class="stats">
+            <div class="stat in"><strong id="count-in">0</strong><small>Stokta var</small></div>
+            <div class="stat out"><strong id="count-out">0</strong><small>Stokta yok</small></div>
+          </div>
+        </div>
+
+        <div class="admin-tools">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="admin-q" type="search" placeholder="Ürün ara…" aria-label="Ürün ara" autocomplete="off">
+          </label>
+          <select id="admin-cat" class="select" aria-label="Kategori"></select>
+          <button class="btn btn-sm btn-ghost" type="button" id="all-in">Görünenleri: stokta var</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="all-out">Görünenleri: stokta yok</button>
+        </div>
+
+        <div class="rows" id="rows"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="savebar" id="savebar" role="region" aria-label="Kaydedilmemiş değişiklikler">
+    <div class="container">
+      <p id="savebar-text">Kaydedilmemiş değişiklik var.</p>
+      <button class="btn btn-ghost" type="button" id="discard">Geri al</button>
+      <button class="btn btn-light" type="button" id="save">Kaydet ve yayınla</button>
+    </div>
+  </div>
+  <div class="toast-area" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
