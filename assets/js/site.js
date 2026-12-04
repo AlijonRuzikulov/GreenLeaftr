@@ -343,6 +343,22 @@
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     }
 
+    // Sayfalama: ilk PAGE ürün, sonra "Daha fazla göster"
+    var PAGE = 48, results = [], shown = 0;
+    var more = $('#load-more'), moreBtn = $('#load-more-btn');
+    function updateMore() {
+      if (!more) return;
+      var left = results.length - shown;
+      more.hidden = left <= 0;
+      if (left > 0) moreBtn.textContent = 'Daha fazla göster (' + left + ' ürün daha)';
+    }
+    if (moreBtn) moreBtn.addEventListener('click', function () {
+      var next = results.slice(shown, shown + PAGE);
+      grid.insertAdjacentHTML('beforeend', next.map(productCard).join(''));
+      shown += next.length;
+      updateMore();
+    });
+
     function render() {
       var q = lower(state.q.trim());
       var list = PRODUCTS.filter(function (p) {
@@ -358,9 +374,12 @@
       // stoktakiler önce
       list.sort(function (a, b) { return (inStock(b.id) ? 1 : 0) - (inStock(a.id) ? 1 : 0); });
       count.textContent = list.length + ' ürün';
+      results = list;
+      shown = Math.min(PAGE, list.length);
       grid.innerHTML = list.length
-        ? list.map(productCard).join('')
+        ? list.slice(0, shown).map(productCard).join('')
         : '<div class="empty"><h3>Sonuç bulunamadı</h3><p>Farklı bir arama yapmayı veya filtreleri temizlemeyi deneyin.</p><button type="button" class="btn btn-ghost" id="clear-filters">Filtreleri temizle</button></div>';
+      updateMore();
       var clr = $('#clear-filters');
       if (clr) clr.addEventListener('click', function () {
         state = { cat: '', brand: '', q: '', stock: false };
@@ -414,6 +433,15 @@
 
     var related = PRODUCTS.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
 
+    // Ayrıntılı bilgi (içerik/kullanım) yoksa yönlendirme notu göster
+    var hasDetails = p.ingredients || p.usage || p.nutrition || p.storage || p.warnings;
+    var askDetails = waLink('Merhaba, "' + p.name + '" ürününün içeriği ve kullanımı hakkında bilgi almak istiyorum.');
+    var detailsNote = hasDetails ? '' : section('Ayrıntılı bilgi',
+      '<p>Bu ürünün içerik, kullanım ve saklama bilgilerini ürün kutusundan sizinle paylaşabiliriz. ' +
+      (askDetails
+        ? '<a href="' + esc(askDetails) + '" target="_blank" rel="noopener">Bize WhatsApp\'tan yazın</a>.'
+        : '<a href="index.html#iletisim">Bize ulaşın</a>.') + '</p>');
+
     root.innerHTML =
       '<div class="container">' +
         '<nav class="breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a><span>/</span><a href="urunler.html">Ürünler</a>' +
@@ -442,6 +470,7 @@
           section('Besin değerleri', p.nutrition ? '<p>' + esc(p.nutrition) + '</p>' : '') +
           section('Saklama', p.storage ? '<p>' + esc(p.storage) + '</p>' : '') +
           section('Uyarılar', p.warnings ? '<p>' + esc(p.warnings) + '</p>' : '', 'pd-warn') +
+          detailsNote +
         '</div>' +
         (p.source ? '<p class="pd-source">Bilgi kaynağı: <a href="' + esc(p.source) + '" target="_blank" rel="noopener">üreticinin ürün kataloğu ' + ICON.ext + '</a></p>' : '') +
       '</div>' +

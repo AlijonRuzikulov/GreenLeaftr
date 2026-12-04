@@ -10,12 +10,17 @@
   var SRC = 'https://greenleaf-global.com/shop/';
 
   window.GL_CATEGORIES = [
-    { id: 'cilt',    name: 'Cilt Bakımı',     desc: 'Serum, krem, tonik ve temizleyiciler' },
-    { id: 'sac',     name: 'Saç Bakımı',      desc: 'Şampuan ve saç kremleri' },
-    { id: 'agiz',    name: 'Ağız Bakımı',     desc: 'Diş macunları' },
-    { id: 'kisisel', name: 'Kişisel Bakım',   desc: 'Duş jeli, el sabunu, çocuk bakımı' },
-    { id: 'ev',      name: 'Ev Bakımı',       desc: 'Bulaşık, yüzey ve çamaşır bakımı' },
-    { id: 'saglik',  name: 'Sağlıklı Yaşam',  desc: 'Fonksiyonel içecekler' },
+    { id: 'cilt',    name: 'Cilt Bakımı',     desc: 'Serum, krem, tonik, maske ve temizleyiciler' },
+    { id: 'makyaj',  name: 'Makyaj',          desc: 'Fondöten, cushion, ruj, far ve kaş kalemi' },
+    { id: 'sac',     name: 'Saç Bakımı',      desc: 'Şampuan, saç kremi, maske ve saç yağı' },
+    { id: 'agiz',    name: 'Ağız Bakımı',     desc: 'Diş macunu, diş fırçası ve diş ipi' },
+    { id: 'kisisel', name: 'Kişisel Bakım',   desc: 'Duş jeli, sabun, el ve vücut kremi' },
+    { id: 'kadin',   name: 'Kadın Hijyeni',   desc: 'Hijyenik ped ve intim bakım' },
+    { id: 'cocuk',   name: 'Anne & Bebek',    desc: 'Bebek bezi, çocuk bakımı ve ıslak mendil' },
+    { id: 'kagit',   name: 'Mendil & Kâğıt',  desc: 'Bambu peçete, ıslak mendil, rulo kâğıt' },
+    { id: 'parfum',  name: 'Parfüm & Koku',   desc: 'Parfüm, katı parfüm, oda ve araç kokusu' },
+    { id: 'ev',      name: 'Ev Bakımı',       desc: 'Çamaşır, bulaşık, yüzey temizliği ve haşere' },
+    { id: 'saglik',  name: 'Sağlıklı Yaşam',  desc: 'Fonksiyonel içecek, çay ve bitkisel bantlar' },
     { id: 'tekstil', name: 'Ev Tekstili',     desc: 'Nevresim ve çorap' }
   ];
 
@@ -207,7 +212,7 @@
       source: SRC + 'point_products/staraya-produkciya/greenleaf-580-ml-osvejayushiy-bodryashiy-gel--dlya-dusha-mentol/'
     },
     {
-      id: 'yibeile-cocuk-sampuan-dus-jeli', brand: 'YIBEILE', cat: 'kisisel',
+      id: 'yibeile-cocuk-sampuan-dus-jeli', brand: 'YIBEILE', cat: 'cocuk',
       name: 'YIBEILE Çocuk Şampuanı ve Duş Jeli 2\'si 1 Arada', size: '300 ml',
       img: IMG + 'yibeile-cocuk-sampuan-dus-jeli.webp',
       desc: 'Süt kokulu, bitkisel formüllü 2\'si 1 arada çocuk şampuanı ve banyo köpüğü. Bol köpüğüyle nazikçe temizler, saçı yumuşatır, hassas cildi yatıştırır ve nemlendirir.',
@@ -286,7 +291,7 @@
       source: SRC + 'coupon_items/staraya-produkciya_2/carich-ochishayushie-vlajnyie-salfetki-dlya-kuhni/'
     },
     {
-      id: 'carich-oda-kokusu-boncuk', brand: 'CARICH', cat: 'ev',
+      id: 'carich-oda-kokusu-boncuk', brand: 'CARICH', cat: 'parfum',
       name: 'CARICH Fragrant Pearl Oda Kokusu Boncukları', size: '330 g',
       img: IMG + 'carich-oda-kokusu-boncuk.webp',
       desc: 'Taze gardenya kokusu yayan aromatik boncuklar. Rahatlatıcı ve sakin bir ortam oluşturmaya yardımcı olur. Yatak odası, banyo veya oturma odasında kullanılabilir.',

@@ -53,14 +53,26 @@ admin sahifasini ochsa ham, hech narsani o'zgartira olmaydi.
 
 ## 4. Mahsulot qo'shish / o'zgartirish
 
-Mahsulotlar `assets/js/data.js` faylidagi `GL_PRODUCTS` ro'yxatida. Yangi mahsulot uchun mavjud
-bittasini nusxalab, `id` (takrorlanmas, lotin harflarida), `name`, `brand`, `cat`, `img`, `desc`
-va boshqa maydonlarni o'zgartiring. Yangi mahsulot avtomatik "stokta var" hisoblanadi.
+Mahsulotlar ikki faylda:
+
+- `assets/js/data.js` — `GL_PRODUCTS`: batafsil ma'lumotli (tarkibi, qo'llanilishi, saqlash) 31 ta asosiy mahsulot.
+- `assets/js/products-extra.js` — greenleaf-global.com katalogidan olingan qolgan ~670 mahsulot,
+  har biri bitta qator: `[id, brend, kategoriya, nomi, hajmi, qisqa tavsif, manba yo'li, rasm bormi]`.
+  Tapochka/oyoq kiyim, kiyim, oshxona idishlari, reklama materiallari va takrorlar olinmagan.
+
+Yangi mahsulot uchun `data.js` dagi bittasini nusxalab, `id` (takrorlanmas, lotin harflarida),
+`name`, `brand`, `cat`, `img`, `desc` va boshqa maydonlarni o'zgartiring. Yangi mahsulot avtomatik
+"stokta var" hisoblanadi. Tarkibi/qo'llanilishi yozilmagan mahsulot sahifasida "WhatsApp'dan so'rang"
+degan izoh avtomatik chiqadi; ma'lumot qo'shmoqchi bo'lsangiz mahsulotni `data.js` ga ko'chirib,
+`ingredients`, `usage`, `storage` maydonlarini to'ldiring.
 
 Rasm: `assets/products/` papkasiga `<id>.webp` (yoki `.jpg`/`.png`) nomi bilan qo'ying va
 `img: IMG + '<id>.webp'` deb yozing. Kvadrat (masalan 600×600) rasm eng chiroyli chiqadi.
 
-Kategoriyalar: `cilt`, `sac`, `agiz`, `kisisel`, `ev`, `saglik`, `tekstil`.
+Kategoriyalar: `cilt` (Cilt Bakımı), `makyaj`, `sac`, `agiz`, `kisisel`, `kadin` (Kadın Hijyeni),
+`cocuk` (Anne & Bebek), `kagit` (Mendil & Kâğıt), `parfum` (Parfüm & Koku), `ev`, `saglik`, `tekstil`.
+
+Mahsulotlar sahifasi 48 tadan ko'rsatadi, pastda "Daha fazla göster" tugmasi bor.
 
 ## Manbalar
 
