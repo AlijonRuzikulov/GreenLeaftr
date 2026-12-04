@@ -88,9 +88,9 @@
     el.className = 'site-header';
     el.innerHTML =
       '<div class="container header-inner">' +
-        '<a class="brand" href="index.html" aria-label="' + esc(CFG.siteName) + ' ana sayfa">' +
-          '<span class="brand-mark">' + ICON.leaf + '</span>' +
-          '<span class="brand-text"><strong>' + esc(CFG.siteName || 'GreenLeaf') + '</strong><small>' + esc(CFG.tagline || '') + '</small></span>' +
+        '<a class="brand brand-logo" href="index.html" aria-label="' + esc(CFG.siteName) + ' ana sayfa">' +
+          '<img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="44" height="43">' +
+          '<span class="brand-text"><img class="logo-word" src="assets/img/logo-word.png" alt="Greenleaf" width="127" height="24"><small>' + esc(CFG.tagline || '') + '</small></span>' +
         '</a>' +
         '<nav class="main-nav" id="main-nav" aria-label="Ana menü">' + nav + '</nav>' +
         cta +
@@ -138,7 +138,9 @@
     el.innerHTML =
       '<div class="container footer-grid">' +
         '<div class="footer-brand">' +
-          '<a class="brand brand-light" href="index.html"><span class="brand-mark">' + ICON.leaf + '</span><span class="brand-text"><strong>' + esc(CFG.siteName) + '</strong><small>' + esc(CFG.sellerName || '') + '</small></span></a>' +
+          '<a class="brand brand-light brand-logo" href="index.html" aria-label="' + esc(CFG.siteName) + ' ana sayfa">' +
+          '<img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="44" height="43">' +
+          '<span class="brand-text"><img class="logo-word" src="assets/img/logo-word.png" alt="Greenleaf" width="127" height="24"><small>' + esc(CFG.sellerName || '') + '</small></span></a>' +
           '<p>Greenleaf ürünlerinin içerikleri, kullanım bilgileri ve üreticinin uluslararası kalite belgeleri tek yerde. Bu site bir katalogdur; online satış yapılmaz.</p>' +
         '</div>' +
         '<div><h3>Kategoriler</h3><ul>' + cats + '</ul></div>' +

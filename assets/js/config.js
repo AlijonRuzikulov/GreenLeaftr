@@ -4,7 +4,7 @@
    ========================================================= */
 window.GL_CONFIG = {
   siteName: 'GreenLeaf TR',
-  tagline: 'Greenleaf ürün kataloğu',
+  tagline: 'Türkiye ürün kataloğu',
 
   // Satıcı / distribütör bilgisi (alt bilgide ve "Hakkımızda"da görünür)
   sellerName: 'Bağımsız Greenleaf Distribütörü',
