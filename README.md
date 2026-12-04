@@ -57,12 +57,15 @@ Mahsulotlar `assets/js/data.js` faylidagi `GL_PRODUCTS` ro'yxatida. Yangi mahsul
 bittasini nusxalab, `id` (takrorlanmas, lotin harflarida), `name`, `brand`, `cat`, `img`, `desc`
 va boshqa maydonlarni o'zgartiring. Yangi mahsulot avtomatik "stokta var" hisoblanadi.
 
+Rasm: `assets/products/` papkasiga `<id>.webp` (yoki `.jpg`/`.png`) nomi bilan qo'ying va
+`img: IMG + '<id>.webp'` deb yozing. Kvadrat (masalan 600×600) rasm eng chiroyli chiqadi.
+
 Kategoriyalar: `cilt`, `sac`, `agiz`, `kisisel`, `ev`, `saglik`, `tekstil`.
 
 ## Manbalar
 
 - Mahsulot ma'lumotlari va rasmlari: ishlab chiqaruvchining rasmiy katalogi — https://greenleaf-global.com/shop/
-  (rasmlar shu serverdan yuklanadi; har bir mahsulot sahifasida manba havolasi bor).
+  (rasmlar shu katalogdan olinib, `assets/products/` ga WebP qilib saqlangan; har bir mahsulot sahifasida manba havolasi bor).
 - Sertifikatlar: Greenleaf rasmiy sertifikat arxivi — https://global.green-leaf.shop/?route=account%2Fvoucher
   Faqat amaldagi sertifikatlar qo'yilgan. Muddati o'tganlar (ISO 45001 — 11.06.2026, SGS GMP — 14.06.2024,
   eski Halal — 01.03.2026) saytga qo'yilmagan.
