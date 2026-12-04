@@ -10,18 +10,18 @@
   var SRC = 'https://greenleaf-global.com/shop/';
 
   window.GL_CATEGORIES = [
-    { id: 'cilt',    name: 'Cilt Bakımı',     desc: 'Serum, krem, tonik, maske ve temizleyiciler' },
-    { id: 'makyaj',  name: 'Makyaj',          desc: 'Fondöten, cushion, ruj, far ve kaş kalemi' },
-    { id: 'sac',     name: 'Saç Bakımı',      desc: 'Şampuan, saç kremi, maske ve saç yağı' },
-    { id: 'agiz',    name: 'Ağız Bakımı',     desc: 'Diş macunu, diş fırçası ve diş ipi' },
-    { id: 'kisisel', name: 'Kişisel Bakım',   desc: 'Duş jeli, sabun, el ve vücut kremi' },
-    { id: 'kadin',   name: 'Kadın Hijyeni',   desc: 'Hijyenik ped ve intim bakım' },
-    { id: 'cocuk',   name: 'Anne & Bebek',    desc: 'Bebek bezi, çocuk bakımı ve ıslak mendil' },
-    { id: 'kagit',   name: 'Mendil & Kâğıt',  desc: 'Bambu peçete, ıslak mendil, rulo kâğıt' },
-    { id: 'parfum',  name: 'Parfüm & Koku',   desc: 'Parfüm, katı parfüm, oda ve araç kokusu' },
-    { id: 'ev',      name: 'Ev Bakımı',       desc: 'Çamaşır, bulaşık, yüzey temizliği ve haşere' },
-    { id: 'saglik',  name: 'Sağlıklı Yaşam',  desc: 'Fonksiyonel içecek, çay ve bitkisel bantlar' },
-    { id: 'tekstil', name: 'Ev Tekstili',     desc: 'Nevresim ve çorap' }
+    { id: 'cilt',    name: 'Cilt Bakımı',     desc: 'Serum, krem, tonik, maske ve temizleyiciler', cover: 'greenleaf-cift-serum' },
+    { id: 'makyaj',  name: 'Makyaj',          desc: 'Fondöten, cushion, ruj, far ve kaş kalemi', cover: 'moon-flore-kordisepsli-kadife-bb-cushion' },
+    { id: 'sac',     name: 'Saç Bakımı',      desc: 'Şampuan, saç kremi, maske ve saç yağı', cover: 'greenleaf-aromatik-sampuan' },
+    { id: 'agiz',    name: 'Ağız Bakımı',     desc: 'Diş macunu, diş fırçası ve diş ipi', cover: 'carich-probiyotik-dis-macunu' },
+    { id: 'kisisel', name: 'Kişisel Bakım',   desc: 'Duş jeli, sabun, el ve vücut kremi', cover: 'greenleaf-kiraz-cicegi-besleyici-bakim-dus-jeli' },
+    { id: 'kadin',   name: 'Kadın Hijyeni',   desc: 'Hijyenik ped ve intim bakım', cover: 'ilife-qinqingmian-gunluk-ped' },
+    { id: 'cocuk',   name: 'Anne & Bebek',    desc: 'Bebek bezi, çocuk bakımı ve ıslak mendil', cover: 'yibeile-cocuk-sampuan-dus-jeli' },
+    { id: 'kagit',   name: 'Mendil & Kâğıt',  desc: 'Bambu peçete, ıslak mendil, rulo kâğıt', cover: 'carich-agartilmamis-bambu-lifli-pecete' },
+    { id: 'parfum',  name: 'Parfüm & Koku',   desc: 'Parfüm, katı parfüm, oda ve araç kokusu', cover: 'altin-ruzgar-ve-yesim-ciyi-eau-de-parfum' },
+    { id: 'ev',      name: 'Ev Bakımı',       desc: 'Çamaşır, bulaşık, yüzey temizliği ve haşere', cover: 'ilife-enzimli-beyazlatici-camasir-jeli' },
+    { id: 'saglik',  name: 'Sağlıklı Yaşam',  desc: 'Fonksiyonel içecek, çay ve bitkisel bantlar', cover: 'nilrich-kolajen-icecek' },
+    { id: 'tekstil', name: 'Ev Tekstili',     desc: 'Nevresim ve çorap', cover: 'maiweis-nevresim-takimi' }
   ];
 
   window.GL_PRODUCTS = [

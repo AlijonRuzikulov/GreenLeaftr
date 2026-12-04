@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ürünler — GreenLeaf TR</title>
   <meta name="description" content="Greenleaf ürün kataloğu: cilt bakımı, saç bakımı, ağız bakımı, kişisel bakım, ev bakımı ve sağlıklı yaşam ürünleri. Güncel stok durumu.">
-  <meta name="theme-color" content="#12402a">
+  <meta name="theme-color" content="#0a2018">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="products">
@@ -21,31 +21,55 @@
     <section class="page-head">
       <div class="container">
         <span class="eyebrow">Katalog</span>
-        <h1>Ürünler</h1>
-        <p>Ürünlerin içeriklerini, kullanım şekillerini ve güncel stok durumunu inceleyin. Bilgi almak için ürün sayfasından bize ulaşabilirsiniz.</p>
-        <p class="stock-updated" id="stock-updated"></p>
+        <h1 id="page-title">Tüm <em>ürünler</em></h1>
+        <div class="page-meta"><span id="page-meta"></span><span class="stock-updated" id="stock-updated"></span></div>
       </div>
     </section>
 
     <section class="section-tight">
-      <div class="container">
-        <div class="toolbar">
-          <label class="search-field">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input id="q" type="search" placeholder="Ürün, marka veya içerik ara…" aria-label="Ürün ara" autocomplete="off">
-          </label>
-          <select id="brand" class="select" aria-label="Marka"></select>
-          <label class="toggle">
-            <input type="checkbox" id="only-stock">
-            <span class="toggle-track" aria-hidden="true"></span>
-            <span>Sadece stoktakiler</span>
-          </label>
-        </div>
-        <div class="chips" id="cat-chips" role="group" aria-label="Kategoriler"></div>
-        <p class="result-count" id="result-count" aria-live="polite"></p>
-        <div class="product-grid" id="product-grid"></div>
-        <div class="load-more" id="load-more" hidden>
-          <button type="button" class="btn btn-ghost" id="load-more-btn">Daha fazla göster</button>
+      <div class="container catalog">
+        <div class="filters-backdrop" id="filters-backdrop"></div>
+        <aside class="filters" id="filters" aria-label="Filtreler">
+          <div class="filters-head"><strong>Filtreler</strong><button class="icon-btn" type="button" id="filters-close" aria-label="Filtreleri kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+          <div class="filter-block">
+            <h3>Kategori</h3>
+            <ul class="filter-list" id="cat-list"></ul>
+          </div>
+          <div class="filter-block">
+            <h3>Marka</h3>
+            <ul class="filter-list brand-list" id="brand-list"></ul>
+          </div>
+          <div class="filter-block">
+            <h3>Stok</h3>
+            <label class="toggle">
+              <input type="checkbox" id="only-stock">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Sadece stoktakiler</span>
+            </label>
+          </div>
+          <div class="filters-foot"><button class="btn btn-primary btn-block" type="button" id="filters-apply">Sonuçları göster</button></div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-bar">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="q" type="search" placeholder="Ürün, marka veya içerik ara…" aria-label="Ürün ara" autocomplete="off">
+            </label>
+            <button class="btn btn-ghost filter-open" type="button" id="filters-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Filtrele</button>
+            <select id="sort" class="select" aria-label="Sıralama">
+              <option value="">Önerilen sıralama</option>
+              <option value="az">Ada göre (A–Z)</option>
+              <option value="brand">Markaya göre</option>
+            </select>
+          </div>
+          <div class="active-filters" id="active-filters"></div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="product-grid" id="product-grid"></div>
+          <div class="load-more" id="load-more" hidden>
+            <div class="load-progress"><i id="load-progress"></i></div>
+            <button type="button" class="btn btn-ghost" id="load-more-btn">Daha fazla göster</button>
+          </div>
         </div>
       </div>
     </section>
