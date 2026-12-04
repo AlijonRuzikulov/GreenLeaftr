@@ -10,8 +10,8 @@ window.GL_CONFIG = {
   sellerName: 'Bağımsız Greenleaf Distribütörü',
 
   // İletişim — ülke kodu ile, "+" ve boşluk olmadan. Örnek: '905321234567'
-  whatsapp: '',
-  phoneDisplay: '',   // Örnek: '+90 532 123 45 67'
+  whatsapp: '905523446005',
+  phoneDisplay: '+90 552 344 60 05',
   email: '',
   address: '',        // Örnek: 'Kadıköy, İstanbul'
   instagram: '',      // Örnek: 'https://instagram.com/kullaniciadi'
